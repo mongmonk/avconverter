@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#312e81"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#818cf8"/>
+      <stop offset="100%" style="stop-color:#6366f1"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bgGrad)"/>
+  
+  <!-- Circular arrows -->
+  <g transform="translate(256, 256)">
+    <!-- Top arrow (clockwise) -->
+    <path d="M 0 -120 A 120 120 0 0 1 104 60" 
+          fill="none" 
+          stroke="url(#arrowGrad)" 
+          stroke-width="28" 
+          stroke-linecap="round"/>
+    <polygon points="110,45 140,75 100,85" fill="url(#arrowGrad)"/>
+    
+    <!-- Bottom arrow (counter-clockwise) -->
+    <path d="M 0 120 A 120 120 0 0 1 -104 -60" 
+          fill="none" 
+          stroke="url(#arrowGrad)" 
+          stroke-width="28" 
+          stroke-linecap="round"/>
+    <polygon points="-110,-45 -140,-75 -100,-85" fill="url(#arrowGrad)"/>
+    
+    <!-- Center icons (play + image) -->
+    <g opacity="0.8">
+      <!-- Play triangle -->
+      <polygon points="-25,-30 25,0 -25,30" fill="#a5b4fc" transform="translate(-15, 0)"/>
+      <!-- Image icon -->
+      <rect x="5" y="-25" width="50" height="50" rx="8" fill="none" stroke="#a5b4fc" stroke-width="4"/>
+      <circle cx="20" cy="-10" r="6" fill="#a5b4fc"/>
+      <path d="M 10 20 L 25 5 L 40 15 L 50 5" fill="none" stroke="#a5b4fc" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
