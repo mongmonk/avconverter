@@ -1,4 +1,4 @@
-<![CDATA[# AV Converter
+# AV Converter
 
 ![AV Converter Banner](./banner.png)
 
@@ -142,4 +142,3 @@ This project is open source and available under the [MIT License](LICENSE).
   <b>Made with ❤️ using FFmpeg.wasm</b><br>
   All processing happens in your browser • No server uploads • Complete privacy
 </p>
-]]>
