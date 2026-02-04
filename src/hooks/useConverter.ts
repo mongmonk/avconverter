@@ -174,7 +174,17 @@ export function useConverter(): UseConverterReturn {
 
             case 'webm': {
                 const args = [...baseArgs];
-                args.push('-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '0');
+                // Use libvpx (VP8) with realtime settings and SINGLE THREADING to prevent OOM
+                // -threads 1 is critical for WASM stability on larger files
+                // -lag-in-frames 0 reduces memory buffer
+                args.push(
+                    '-c:v', 'libvpx',
+                    '-deadline', 'realtime',
+                    '-cpu-used', '5',
+                    '-b:v', '1M',
+                    '-threads', '1',
+                    '-lag-in-frames', '0'
+                );
                 if (settings.resolution !== 'original') {
                     const res = RESOLUTION_OPTIONS.find(r => r.value === settings.resolution);
                     if (res?.dimensions) {
